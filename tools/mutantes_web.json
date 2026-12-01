@@ -20,8 +20,8 @@
     },
     {
       "nombre": "el precio minimo declarado no es el del plan mas barato",
-      "de": "  \"priceRange\": \"$15.000 - $35.000 CLP\",",
-      "a": "  \"priceRange\": \"$9.000 - $35.000 CLP\","
+      "de": "  \"priceRange\": \"$20.000 - $30.000 CLP\",",
+      "a": "  \"priceRange\": \"$9.000 - $30.000 CLP\","
     },
     {
       "nombre": "se renombra una seccion y el boton que apunta a ella se queda quieto",
@@ -49,14 +49,14 @@
       "a": "<img src=\"img/sala-cardio.jpg\" width=\"640\""
     },
     {
-      "nombre": "precios 2027: el cambio se corre un dia (2-ene en vez de 1-ene)",
-      "de": "{desde:'2027-01-01',p:{2:20000,3:25000,4:30000}}",
-      "a": "{desde:'2027-01-02',p:{2:20000,3:25000,4:30000}}"
+      "nombre": "precios 2027: el cambio se corre un dia (2-dic en vez de 1-dic)",
+      "de": "{desde:'2026-12-01',p:{2:20000,3:25000,4:30000}}",
+      "a": "{desde:'2026-12-02',p:{2:20000,3:25000,4:30000}}"
     },
     {
       "nombre": "precios 2027: el plan 4x queda con el precio viejo",
-      "de": "{desde:'2027-01-01',p:{2:20000,3:25000,4:30000}}",
-      "a": "{desde:'2027-01-01',p:{2:20000,3:25000,4:35000}}"
+      "de": "{desde:'2026-12-01',p:{2:20000,3:25000,4:30000}}",
+      "a": "{desde:'2026-12-01',p:{2:20000,3:25000,4:35000}}"
     },
     {
       "nombre": "precios 2027: la fecha se calcula en UTC y no en Chile",
@@ -75,13 +75,13 @@
     },
     {
       "nombre": "precios: la tarjeta 2x estatica dice un precio que no es el vigente",
-      "de": "<span data-precio-plan=\"2\">$15.000</span>",
-      "a": "<span data-precio-plan=\"2\">$20.000</span>"
+      "de": "<span data-precio-plan=\"2\">$20.000</span>",
+      "a": "<span data-precio-plan=\"2\">$15.000</span>"
     },
     {
       "nombre": "precios: el makesOffer del JSON-LD no coincide con la tarjeta 4x",
-      "de": "\"price\":\"35000\"",
-      "a": "\"price\":\"30000\""
+      "de": "\"price\":\"30000\"",
+      "a": "\"price\":\"35000\""
     },
     {
       "nombre": "precios 2027: el script deja el priceRange del JSON-LD con el rango viejo",
@@ -100,8 +100,8 @@
     },
     {
       "nombre": "precios: el texto de compartir dice un minimo que no es el plan mas barato",
-      "de": "planes desde $15.000.\" href",
-      "a": "planes desde $20.000.\" href"
+      "de": "planes desde $20.000.\" href",
+      "a": "planes desde $25.000.\" href"
     }
   ]
 }

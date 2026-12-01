@@ -368,10 +368,10 @@ if (telLd) aviso('telefono · uno solo en toda la pagina, y es el del asistente'
          caso que caza a un script que mire UTC en vez de America/Santiago. */
       const CASOS = [
         ['2026-11-11T15:00:00Z', '2026-11-11', V26, 'hoy (noviembre 2026)'],
-        ['2026-12-31T12:00:00Z', '2026-12-31', V26, '31-dic a mediodia'],
-        ['2027-01-01T02:30:00Z', '2026-12-31', V26, '31-dic 23:30 en Chile (ya es 1-ene en UTC)'],
-        ['2027-01-01T02:59:59Z', '2026-12-31', V26, '31-dic 23:59:59 en Chile'],
-        ['2027-01-01T03:00:00Z', '2027-01-01', V27, '1-ene 00:00 en Chile'],
+        ['2026-11-30T12:00:00Z', '2026-11-30', V26, '30-nov a mediodia'],
+        ['2026-12-01T02:30:00Z', '2026-11-30', V26, '30-nov 23:30 en Chile (ya es 1-dic en UTC)'],
+        ['2026-12-01T02:59:59Z', '2026-11-30', V26, '30-nov 23:59:59 en Chile'],
+        ['2026-12-01T03:00:00Z', '2026-12-01', V27, '1-dic 00:00 en Chile'],
         ['2027-01-01T15:00:00Z', '2027-01-01', V27, '1-ene a mediodia'],
         ['2027-07-15T12:00:00Z', '2027-07-15', V27, 'invierno 2027 (UTC-4)'],
       ];
@@ -388,7 +388,7 @@ if (telLd) aviso('telefono · uno solo en toda la pagina, y es el del asistente'
         + P.hoyChile(new Date()) + ')', plano(estaticos), plano(P.vigentes(new Date())));
 
       /* Y aplicado sobre el documento: tarjetas, JSON-LD y compartir. */
-      [['2027-01-01T02:59:59Z', V26, '31-dic 23:59:59'], ['2027-01-01T03:00:00Z', V27, '1-ene 00:00']]
+      [['2026-12-01T02:59:59Z', V26, '30-nov 23:59:59'], ['2026-12-01T03:00:00Z', V27, '1-dic 00:00']]
         .forEach(([iso, esp, que]) => {
           const doc = documento();
           let err = null;
@@ -419,7 +419,7 @@ if (telLd) aviso('telefono · uno solo en toda la pagina, y es el del asistente'
           }
         });
       aviso('precios fechados · hoy en Chile (' + P.hoyChile(new Date()) + '): ' + plano(P.vigentes(new Date()))
-        + '  ·  desde 2027-01-01: ' + plano(P.vigentes(new Date('2027-01-01T03:00:00Z'))));
+        + '  ·  desde 2026-12-01: ' + plano(P.vigentes(new Date('2026-12-01T03:00:00Z'))));
     }
   }
 }
