@@ -218,7 +218,7 @@ comprobar('consentimiento · y el mensaje lo dice', /^Fotos: NO$/m.test(E.mensaj
 E = nuevoEntorno(COMPLETA, { imagen: 'Si', salud: ['Asma', 'Hipertensión'] });
 E.pulsar();
 const MSG = E.mensaje();
-comprobar('mensaje · va al numero del bot', E.destino().indexOf('wa.me/56965902238') > 0, E.destino().slice(0, 60));
+comprobar('mensaje · va al 4042 (asistente en pausa desde el 7-dic-2026)', E.destino().indexOf('wa.me/56929244042') > 0, E.destino().slice(0, 60));
 comprobar('mensaje · empieza por FICHA US19', /^FICHA US19$/m.test(MSG.split('\n')[0]), MSG.split('\n')[0]);
 comprobar('mensaje · el nombre llega limpio de espacios de mas',
   /^Nombre: Juan Pérez$/m.test(MSG), (MSG.match(/^Nombre:.*$/m) || [])[0]);
