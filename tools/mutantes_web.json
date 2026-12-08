@@ -14,8 +14,13 @@
       "a": "    \"closes\": \"23:00\""
     },
     {
+      "nombre": "8-dic: el JSON-LD vuelve a abrir a las 06:00 (la pagina dice 17:00 a 22:00)",
+      "de": "    \"opens\": \"17:00\",",
+      "a": "    \"opens\": \"06:00\","
+    },
+    {
       "nombre": "el telefono del JSON-LD deja de estar en la pagina",
-      "de": "  \"telephone\": \"+56965902238\",",
+      "de": "  \"telephone\": \"+56929244042\",",
       "a": "  \"telephone\": \"+56911111111\","
     },
     {
