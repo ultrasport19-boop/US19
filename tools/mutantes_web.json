@@ -107,6 +107,16 @@
       "nombre": "precios: el texto de compartir dice un minimo que no es el plan mas barato",
       "de": "planes desde $20.000.\" href",
       "a": "planes desde $25.000.\" href"
+    },
+    {
+      "nombre": "cupo: el título vuelve a decir máximo 8 personas por hora",
+      "de": "<h1 class=\"reveal\">Máximo 6 personas por hora,",
+      "a": "<h1 class=\"reveal\">Máximo 8 personas por hora,"
+    },
+    {
+      "nombre": "cupo: la meta de WhatsApp (og:description) vuelve a decir 8",
+      "de": "<meta property=\"og:description\" content=\"Máximo 6 personas por hora,",
+      "a": "<meta property=\"og:description\" content=\"Máximo 8 personas por hora,"
     }
   ]
 }

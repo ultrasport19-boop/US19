@@ -104,6 +104,10 @@ else {
   const dias = (h.dayOfWeek || []).length;
   comprobar('coherencia · el JSON-LD declara los días que abre', dias > 0, JSON.stringify(h.dayOfWeek));
   aviso('horario declarado: ' + dias + ' días, ' + abre + '–' + cierra);
+  /* Cupo (8-dic-2026, Diego): máximo 6 personas por hora (antes 8). Ni la página, ni las metas que leen Google y
+     WhatsApp, ni el JSON-LD pueden volver a decir 8. */
+  comprobar('cupo · la página dice «máximo 6 personas por hora»', /[Mm]áximo 6 personas por hora/.test(visible), '');
+  comprobar('cupo · nada (metas, JSON-LD ni texto de compartir) dice «8 personas por hora»', !/8 personas por hora|%208%20personas%20por%20hora/.test(src), '');
 
   /* El rango de precios contra los precios que se ven. Nada inventado:
      los extremos salen del propio texto. */
