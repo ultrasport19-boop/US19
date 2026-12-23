@@ -93,7 +93,7 @@ function nuevoEntorno(valores, opciones) {
 
   idsPagina.forEach(function (id) {
     els[id] = {
-      id, value: '', checked: false, hidden: false, textContent: '', className: '',
+      id, value: '', checked: false, hidden: src.indexOf('id="' + id + '" hidden') >= 0, textContent: '', className: '',
       _ev: {},
       addEventListener(ev, fn) { this._ev[ev] = fn; },
       focus() { enfocado.push(id); },
@@ -124,13 +124,17 @@ function nuevoEntorno(valores, opciones) {
       return null;
     },
   };
+  /* Fecha fija: la campaña de Navidad vence sola y la suite no puede cambiar de color con el calendario. */
+  const hoy = opciones.hoy || '2026-12-23T12:00:00';
+  class FechaFija extends Date { constructor(...a) { if (a.length) super(...a); else super(hoy); } }
   const ctx = {
+    Date: FechaFija,
     document,
     window: { get location() { return { href: irA }; }, set location(v) { irA = v; } },
     encodeURIComponent, decodeURIComponent, console, String, Array, RegExp, Object,
   };
   /* `window.location.href = …` es como la pagina navega: se intercepta. */
-  ctx.window = { location: { set href(v) { irA = v; }, get href() { return irA; } } };
+  ctx.window = { location: { search: opciones.search || '', set href(v) { irA = v; }, get href() { return irA; } } };
   vm.createContext(ctx);
   vm.runInContext(codigo, ctx);
   return {
@@ -265,6 +269,31 @@ const SIN_SALUD = (() => {
 })();
 comprobar('mensaje · sin nada marcado dice "ninguna marcada"',
   /^Salud: ninguna marcada$/m.test(SIN_SALUD), (SIN_SALUD.match(/^Salud:.*$/m) || [])[0]);
+
+/* 23-dic-2026: la campaña de Navidad. Quien reserva tiene que quedar identificado, y quien no, no. */
+const CAMP = (extra, op) => {
+  const F = nuevoEntorno(Object.assign({}, COMPLETA, extra), Object.assign({ imagen: 'Si' }, op));
+  F.pulsar();
+  return { F, linea: (F.mensaje().match(/^Campana: .*$/gm) || []).join(' | '), msg: F.mensaje() };
+};
+let K = CAMP({}, {});
+igual('campana · vigente: el bloque se ve', K.F.els['bloque-campana'].hidden, false);
+igual('campana · entrar sin enlace no la marca sola', K.linea, '');
+K = CAMP({ campana: true }, {});
+igual('campana · marcarla a mano la manda una vez', K.linea, 'Campana: Navidad 2026');
+comprobar('campana · va al final, sin mover las demas lineas', /\nObjetivo: Ganar fuerza\nCampana: Navidad 2026$/.test(K.msg));
+K = CAMP({}, { search: '?c=navidad' });
+igual('campana · el enlace ?c=navidad llega marcado', K.linea, 'Campana: Navidad 2026');
+K = CAMP({}, { search: '?utm_source=ig&c=navidad&fbclid=x' });
+igual('campana · y sobrevive a lo que Instagram agrega al enlace', K.linea, 'Campana: Navidad 2026');
+K = CAMP({}, { search: '?c=navidad2' });
+igual('campana · otro valor no la marca', K.linea, '');
+K = CAMP({}, { search: '?c=navidad', hoy: '2026-12-31T23:59:00' });
+igual('campana · el 31 de diciembre a las 23:59 todavia vale', K.linea, 'Campana: Navidad 2026');
+K = CAMP({ campana: true }, { search: '?c=navidad', hoy: '2027-01-01T00:00:01' });
+igual('campana · desde el 1 de enero no se manda', K.linea, '');
+comprobar('campana · desde el 1 de enero el bloque sigue escondido', K.F.els['bloque-campana'].hidden === true);
+comprobar('campana · el bloque nace escondido en el HTML', /id="bloque-campana" hidden/.test(src));
 
 /* El aviso de salud aparece al marcar algo, no antes. */
 const G = nuevoEntorno(COMPLETA, { imagen: 'Si', salud: ['Asma'] });

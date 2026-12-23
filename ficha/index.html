@@ -95,6 +95,18 @@
   <h1>Ficha de ingreso</h1>
   <p class="sub">Se completa una vez. Toma dos minutos y al final se envía por WhatsApp con un toque.</p>
 
+  <!-- 23-dic-2026: campaña de Navidad. Nace escondido: el script lo muestra
+       solo hasta el 31-dic-2026, así no hay que acordarse de sacarlo. Llega
+       marcado quien entra con ?c=navidad (enlace de la historia y del perfil);
+       quien escribe la dirección a mano lo marca con un toque. -->
+  <div class="bloque rojo" id="bloque-campana" hidden>
+    <h3>Reserva tu cupo para enero</h3>
+    <p>Tu primer mes a <strong>$20.000</strong> en el plan de 3 veces por semana. Son 7 cupos para nuevos ingresos y se reserva hasta el 31 de diciembre. Ingresas el 5 de enero y desde el 5 de febrero el plan vale $25.000 al mes.</p>
+    <ul class="casillas">
+      <li><label><input type="checkbox" id="campana"><span><strong>Quiero reservar mi cupo.</strong> Quedo en lista de espera y me confirman el ingreso por WhatsApp.</span></label></li>
+    </ul>
+  </div>
+
   <h2><span class="n">01</span> Tus datos</h2>
   <div class="campos">
     <label class="campo"><span>Nombre completo</span><input type="text" id="nombre" autocomplete="name"></label>
@@ -225,6 +237,16 @@
   var CANALES = ['Instagram', 'Facebook', 'Recomendación', 'Pasó por el gym', 'Google / Web', 'Otro'];
   function $(id){ return document.getElementById(id); }
 
+  /* 23-dic-2026: campaña de Navidad, vigente hasta el 31-dic-2026 inclusive.
+     Viaja como «Campana: Navidad 2026»; jarvis/embudo/ficha_a_notion.py la
+     escribe en la fila «Potencial ingreso». El bot ignora la etiqueta. */
+  var CAMPANA = 'Navidad 2026';
+  var campanaVigente = new Date() < new Date(2027, 0, 1);
+  if (campanaVigente) {
+    $('bloque-campana').hidden = false;
+    if (/[?&]c=navidad(&|$)/i.test(String(window.location.search || ''))) $('campana').checked = true;
+  }
+
   var salud = $('salud');
   salud.addEventListener('change', function(){
     $('aviso-salud').hidden = !salud.querySelector('input:checked');
@@ -259,7 +281,7 @@
       /* v192: el objetivo. Etiqueta propia para US19_FICHA_campo_; el bot lo
          escribe en «Objetivo» si la ficha no tiene uno. Tope 200. */
       'Objetivo: ' + (limpio($('objetivo').value).slice(0, 200) || '-')
-    ].join('\n');
+    ].concat(campanaVigente && $('campana').checked ? ['Campana: ' + CAMPANA] : []).join('\n');
   }
 
   $('btn').addEventListener('click', function(){
