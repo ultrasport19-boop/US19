@@ -184,6 +184,7 @@ const CONOCIDAS = [
   /lesiones, molestias, experiencia previa/gi,
   /¿puedo entrenar si tengo una molestia o lesi[oó]n\?/gi,
   /si hay dolor agudo, lesi[oó]n reciente o s[ií]ntomas nuevos/gi,
+  /Kinesiolog[ií]a/gi,  // 23-dic-2026: solo como «Próximamente, 2027» (lo amarra el control de abajo)
 ];
 let restante = visible;
 CONOCIDAS.forEach(re => { restante = restante.replace(re, ' '); });
@@ -191,6 +192,11 @@ const CLINICO = /\b(diagn[oó]stic\w*|tratamiento\w*|rehabilitaci\w*|paciente\w*
 const nuevos = [...new Set((restante.match(CLINICO) || []).map(s => s.toLowerCase()))];
 igual('vocabulario · no aparece lenguaje clínico fuera de las frases ya revisadas',
   nuevos.join(', '), '');
+
+/* Kinesiología, 23-dic-2026: hasta el título se anuncia, no se ofrece. */
+const prox = (src.match(/<!-- KINESIOLOGIA PROXIMAMENTE: inicio[\s\S]*?<!-- KINESIOLOGIA PROXIMAMENTE: fin -->/) || [''])[0];
+comprobar('kinesiología: dice «Próximamente, 2027» y que no se toman horas', /Próximamente, 2027/.test(prox) && /no atendemos ni tomamos horas/.test(prox));
+comprobar('kinesiología: ningún enlace a /kine/ ni «kinesiólogo» en la portada', !/href="[^"]*kine\//i.test(src) && !/kinesi[oó]log[oa]\b/i.test(visible));
 
 /* --- 5 · Higiene que se nota cuando falta --------------------------- */
 
