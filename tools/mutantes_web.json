@@ -110,8 +110,8 @@
     },
     {
       "nombre": "cupo: el título vuelve a decir máximo 8 personas por hora",
-      "de": "<h1 class=\"reveal\">Máximo 6 personas por hora,",
-      "a": "<h1 class=\"reveal\">Máximo 8 personas por hora,"
+      "de": "<h1>Máximo 6 personas por hora,",
+      "a": "<h1>Máximo 8 personas por hora,"
     },
     {
       "nombre": "cupo: la meta de WhatsApp (og:description) vuelve a decir 8",
