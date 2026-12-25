@@ -243,6 +243,19 @@
   #porque .section-sub{margin:0}
   @media(max-width:820px){#porque{padding:60px 0}#porque .wrap{grid-template-columns:1fr;gap:20px}}
 
+  /* ---------- quién está detrás ---------- */
+  .quien{background:var(--pino);color:#fff}
+  .quien .wrap{display:grid;grid-template-columns:5fr 7fr;gap:40px 72px;align-items:center}
+  .quien__foto{width:100%;border-radius:var(--radio-g)}
+  .quien dl{margin-top:32px}
+  .quien__rol{color:var(--miel);font-weight:700;font-size:1.15rem;margin-top:18px}
+  .quien__txt{color:var(--claro-2);font-size:1.08rem;margin-top:16px;max-width:56ch}
+  .quien dl>div{padding:18px 0;border-top:1px solid var(--linea-pino)}
+  .quien dl>div:last-child{border-bottom:1px solid var(--linea-pino)}
+  .quien dt{font-stretch:114%;font-weight:730;font-size:1.25rem;letter-spacing:-.015em}
+  .quien dd{color:var(--claro-2);margin-top:4px}
+  @media(max-width:820px){.quien .wrap{grid-template-columns:1fr}}
+
   /* ---------- espacio ---------- */
   .galeria{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:44px}
   .galeria-wide{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
@@ -604,6 +617,24 @@
     <h2 class="section-title">No es un gimnasio masivo. Es entrenamiento con acompañamiento real.</h2>
     <p class="section-sub">Aquí no compites por una máquina ni entrenas a ciegas. En la tarde, un entrenador te acompaña en cada sesión; siempre tienes una rutina hecha para ti y datos que muestran tu avance.</p>
 
+  </div>
+</section>
+
+<!-- ============ QUIÉN ESTÁ DETRÁS ============ -->
+<!-- Hasta tener el título se presenta como interno. Con el título: cambiar el rol aquí y el control de tools/web.js. -->
+<section class="quien" id="quien-soy">
+  <div class="wrap">
+    <img class="quien__foto" src="img/diego-valenzuela.jpg" alt="Diego Valenzuela frente a la Escuela de Kinesiología, con un documento en la mano" width="552" height="690" loading="lazy" decoding="async">
+    <div>
+      <h2 class="section-title">Soy Diego Valenzuela, el que está detrás de Ultra-Sport19</h2>
+      <p class="quien__rol">Interno de Kinesiología, Universidad de Talca</p>
+      <p class="quien__txt">Creé este gimnasio en Pencahue para que entrenes con guía, en grupos chicos y viendo tu avance con datos. En la tarde te acompaña un entrenador y siempre tienes una rutina a tu medida.</p>
+    <dl>
+      <div><dt>Tesis aprobada con nota 7,0</dt><dd>Defendí mi tesis de Kinesiología en diciembre de 2026.</dd></div>
+      <div><dt>Fundador del gimnasio</dt><dd>Abrí Ultra-Sport19 en Pencahue el 15 de diciembre de 2025.</dd></div>
+      <div><dt>Entrenamiento con datos</dt><dd>Bioimpedancia, fuerza y reacción para ver cómo avanzas.</dd></div>
+    </dl>
+    </div>
   </div>
 </section>
 
@@ -1077,6 +1108,7 @@
       <h4>Navegación</h4>
       <ul>
         <li><a href="#porque">Por qué Ultra-Sport19</a></li>
+        <li><a href="#quien-soy">Quién está detrás</a></li>
         <li><a href="#espacio">El espacio</a></li>
         <li><a href="#planes">Planes</a></li>
         <li><a href="#kinesiologia">Kinesiología (próximamente)</a></li>
