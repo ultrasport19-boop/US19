@@ -38,6 +38,26 @@ function abortar(motivo) {
   process.exit(1);
 }
 
+/* --- 0 · Tienda cerrada (25-dic-2026, cancelada por Diego) -----------
+   La pagina lleva <meta name="us19-tienda" content="cerrada">. Aqui se
+   comprueba que de verdad no venda. Sin la marca corre la suite entera. */
+
+if (/<meta name="us19-tienda" content="cerrada">/.test(src)) {
+  comprobar('cerrada · lo dice en el titulo', /<h1>[^<]*cerrada[^<]*<\/h1>/i.test(src));
+  comprobar('cerrada · no se indexa', /<meta name="robots" content="noindex">/.test(src));
+  comprobar('cerrada · no ejecuta nada ni lee el catalogo', !/<script|catalogo\.json|script\.google/i.test(src));
+  comprobar('cerrada · no muestra precios', !/\$\s?\d/.test(src));
+  comprobar('cerrada · quien ya pidio puede escribir', /wa\.me\/569\d{8}\?text=[^"]*pedido/.test(src));
+  comprobar('cerrada · nada invita a comprar', !/quiero(%20|\s)+(encargar|comprar)/i.test(src));
+  const raiz = path.join(__dirname, '..');
+  ['index.html', 'sorteo/index.html', 'sitemap.xml'].forEach(function (f) {
+    comprobar('cerrada · ' + f + ' ya no enlaza a la tienda', !/tienda\//.test(fs.readFileSync(path.join(raiz, f), 'utf8')));
+  });
+  console.log('\nUS19 · tienda (cerrada)\n' + fallos.map(f => '  ✗ ' + f).join('\n') +
+    '\ncomprobaciones OK: ' + ok + '  ·  fallos: ' + fallos.length + '\n');
+  process.exit(fallos.length ? 1 : 0);
+}
+
 /* --- 1 · Sacar el script de la pagina ------------------------------- */
 
 const m = src.match(/<script>([\s\S]*?)<\/script>/);
