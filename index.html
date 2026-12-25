@@ -244,17 +244,30 @@
   @media(max-width:820px){#porque{padding:60px 0}#porque .wrap{grid-template-columns:1fr;gap:20px}}
 
   /* ---------- quién está detrás ---------- */
-  .quien{background:var(--pino);color:#fff}
-  .quien .wrap{display:grid;grid-template-columns:5fr 7fr;gap:40px 72px;align-items:center}
-  .quien__foto{width:100%;border-radius:var(--radio-g)}
-  .quien dl{margin-top:32px}
-  .quien__rol{color:var(--miel);font-weight:700;font-size:1.15rem;margin-top:18px}
-  .quien__txt{color:var(--claro-2);font-size:1.08rem;margin-top:16px;max-width:56ch}
-  .quien dl>div{padding:18px 0;border-top:1px solid var(--linea-pino)}
-  .quien dl>div:last-child{border-bottom:1px solid var(--linea-pino)}
-  .quien dt{font-stretch:114%;font-weight:730;font-size:1.25rem;letter-spacing:-.015em}
-  .quien dd{color:var(--claro-2);margin-top:4px}
-  @media(max-width:820px){.quien .wrap{grid-template-columns:1fr}}
+  .quien{--vino:#3A0D1E;--vino-2:#56162E;--rosa:#EBCDC8;--linea-vino:rgba(235,205,200,.22);background:var(--vino);color:#fff}
+  .quien .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px 80px;align-items:center}
+  .quien__foto{position:relative;border-radius:var(--radio-g);overflow:hidden;background:var(--vino-2)}
+  .quien__foto img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+  .quien__foto figcaption{position:absolute;inset:auto 0 0;padding:64px 28px 24px;background:linear-gradient(to top,rgba(58,13,30,.96) 18%,rgba(58,13,30,.72) 58%,rgba(58,13,30,0));color:var(--rosa);font-size:1rem;line-height:1.4}
+  .quien__foto strong{display:block;color:#fff;font-stretch:114%;font-weight:750;font-size:1.5rem;letter-spacing:-.02em;line-height:1.2}
+  .quien .section-title{color:var(--miel);max-width:17ch;text-wrap:balance}
+  .quien__txt{color:#fff;font-size:1.12rem;line-height:1.65;margin-top:24px;max-width:56ch}
+  .quien__txt+.quien__txt{color:var(--rosa);margin-top:14px}
+  .quien__datos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:40px;border-radius:var(--radio-g);background:var(--vino-2)}
+  .quien__datos>div{padding:26px 22px 28px;border-left:1px solid var(--linea-vino)}
+  .quien__datos>div:first-child{border-left:0}
+  .quien__datos dt{color:#fff;font-stretch:114%;font-weight:750;font-size:1.35rem;letter-spacing:-.02em;line-height:1.2}
+  .quien__datos dd{color:var(--rosa);font-size:.98rem;line-height:1.5;margin-top:8px}
+  .quien__como{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px 80px;grid-template-rows:auto 1fr;padding-top:56px;margin-top:16px;border-top:1px solid var(--linea-vino)}
+  .quien__como h3{font-size:clamp(1.6rem,2.6vw,2.1rem);line-height:1.12}
+  .quien__como .btn{justify-self:start;align-self:start}
+  .quien__pasos{grid-column:2;grid-row:1/3;list-style:none;counter-reset:p;display:grid;gap:26px}
+  .quien__pasos li{counter-increment:p;display:grid;grid-template-columns:44px 1fr;gap:4px 20px;align-items:start}
+  .quien__pasos li::before{content:counter(p);grid-row:span 2;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--miel);color:var(--vino);font-weight:750;font-size:1.15rem}
+  .quien__pasos b{font-stretch:114%;font-weight:730;font-size:1.2rem;letter-spacing:-.015em;line-height:1.3}
+  .quien__pasos span{color:var(--rosa);line-height:1.55;max-width:52ch;text-wrap:pretty}
+  @media(max-width:980px){.quien .wrap,.quien__como{grid-template-columns:1fr}.quien__como{grid-template-rows:none}.quien__pasos{grid-area:auto}.quien__foto{max-width:520px}}
+  @media(max-width:560px){.quien__foto figcaption{padding:44px 20px 14px;font-size:.92rem}.quien__foto strong{font-size:1.25rem}.quien__datos{grid-template-columns:1fr}.quien__datos>div{padding:20px 22px;border-left:0}.quien__datos>div+div{border-top:1px solid var(--linea-vino)}.quien__como .btn{width:100%;margin-top:8px}}
 
   /* ---------- espacio ---------- */
   .galeria{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:44px}
@@ -624,16 +637,28 @@
 <!-- Hasta tener el título se presenta como interno. Con el título: cambiar el rol aquí y el control de tools/web.js. -->
 <section class="quien" id="quien-soy">
   <div class="wrap">
-    <img class="quien__foto" src="img/diego-valenzuela.jpg" alt="Diego Valenzuela frente a la Escuela de Kinesiología, con un documento en la mano" width="552" height="690" loading="lazy" decoding="async">
+    <figure class="quien__foto">
+      <img src="img/diego-valenzuela.jpg" alt="Diego Valenzuela frente a la Escuela de Kinesiología, con un documento en la mano" width="1280" height="1600" loading="lazy" decoding="async">
+      <figcaption><strong>Diego Valenzuela</strong>Fundador de Ultra-Sport19</figcaption>
+    </figure>
     <div>
-      <h2 class="section-title">Soy Diego Valenzuela, el que está detrás de Ultra-Sport19</h2>
-      <p class="quien__rol">Interno de Kinesiología, Universidad de Talca</p>
-      <p class="quien__txt">Creé este gimnasio en Pencahue para que entrenes con guía, en grupos chicos y viendo tu avance con datos. En la tarde te acompaña un entrenador y siempre tienes una rutina a tu medida.</p>
-    <dl>
-      <div><dt>Tesis aprobada con nota 7,0</dt><dd>Defendí mi tesis de Kinesiología en diciembre de 2026.</dd></div>
-      <div><dt>Fundador del gimnasio</dt><dd>Abrí Ultra-Sport19 en Pencahue el 15 de diciembre de 2025.</dd></div>
-      <div><dt>Escuela de Fútbol El Semillero</dt><dd>Hago clases ahí desde hace unos 3 años.</dd></div>
-    </dl>
+      <h2 class="section-title">Quiero que en Pencahue el talento no se pierda por falta de apoyo</h2>
+      <p class="quien__txt">Soy Diego. Nací y crecí en Pencahue, y el fútbol ha sido gran parte de mi vida. Elegí la Kinesiología porque sé, por experiencia propia, lo que una lesión significa para un deportista.</p>
+      <p class="quien__txt">Mi propósito es apoyar a quienes tienen ganas de superarse y luchar por sus metas, con trabajo, disciplina y amor por lo que hacen.</p>
+      <dl class="quien__datos">
+        <div><dt>Fundador</dt><dd>Abrí Ultra-Sport19 el 15 de diciembre de 2025.</dd></div>
+        <div><dt>3 años</dt><dd>Haciendo clases en la Escuela de Fútbol El Semillero.</dd></div>
+        <div><dt>Kinesiología</dt><dd>Egresado de la Universidad de Talca.</dd></div>
+      </dl>
+    </div>
+    <div class="quien__como">
+      <h3>Así trabajamos contigo</h3>
+      <ol class="quien__pasos">
+        <li><b>Evaluación inicial</b><span>Conocemos tu punto de partida, tu experiencia y lo que quieres lograr.</span></li>
+        <li><b>Rutina a tu medida</b><span>Armamos tu plan según tu nivel y tu objetivo.</span></li>
+        <li><b>Seguimiento</b><span>Revisamos tu avance con datos y ajustamos la rutina cuando hace falta.</span></li>
+      </ol>
+      <a class="btn btn--verde" href="https://wa.me/56929244042?text=Hola%2C%20vi%20la%20p%C3%A1gina%20y%20quiero%20empezar%20con%20mi%20evaluaci%C3%B3n%20inicial%20(web)" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
     </div>
   </div>
 </section>
