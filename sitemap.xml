@@ -12,12 +12,12 @@
     <image:image><image:loc>https://ultrasport19.com/img/sala-cardio.jpg</image:loc></image:image>
     <image:image><image:loc>https://ultrasport19.com/img/sala-multi.jpg</image:loc></image:image>
     <video:video>
-      <video:thumbnail_loc>https://ultrasport19.com/img/video-poster.jpg</video:thumbnail_loc>
+      <video:thumbnail_loc>https://ultrasport19.com/img/recorrido-26dic.jpg</video:thumbnail_loc>
       <video:title>Recorrido por la sala de fuerza de Ultra-Sport19</video:title>
-      <video:description>Un vistazo a la sala de fuerza de Ultra-Sport19 en Pencahue: rack, barra, máquinas, mancuernas y zona de peso libre.</video:description>
-      <video:content_loc>https://ultrasport19.com/media/promo.mp4</video:content_loc>
-      <video:duration>23</video:duration>
-      <video:publication_date>2026-09-05</video:publication_date>
+      <video:description>Entra a la sala de fuerza de Ultra-Sport19 en Pencahue: máquinas, rack, mancuernas y espacio para entrenar.</video:description>
+      <video:content_loc>https://ultrasport19.com/media/recorrido-26dic.mp4</video:content_loc>
+      <video:duration>16</video:duration>
+      <video:publication_date>2026-12-26</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
     </video:video>
   </url>
