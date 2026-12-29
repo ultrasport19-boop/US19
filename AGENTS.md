@@ -52,7 +52,7 @@ Páginas estáticas. No hay backend propio, no hay Apps Script, no hay Node en p
 
 - Catálogo: `US19_TIENDA_leer_` y `US19_TIENDA_catalogo_` en el `Código.js` del asistente. `tools\tienda.js` compara los campos.
 - Ficha: `US19_FICHA_esFormulario_` y `US19_FICHA_campo_` en el asistente. `tools\ficha.js` les entrega el mensaje que produce esta página.
-- Teléfono público de WhatsApp: `56965902238`. Tiene que coincidir en home, ficha y tienda.
+- Teléfono público de WhatsApp: `56929244042` (el oficial) en home y tienda. Excepción: el botón de `/ficha/` va a `56965902238`, el asistente, porque es quien registra la ficha en Notion (Diego, 29-dic-2026).
 
 ## 5. Cómo trabajar
 

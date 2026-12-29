@@ -154,7 +154,13 @@ igual('marcado · el script no pide ningún id que ya no esté en la página', s
 
 const numeros = [...new Set((src.match(/wa\.me\/(\d{9,})/g) || []).map(t => t.split('/')[1]))];
 comprobar('contacto · la página enlaza a WhatsApp', numeros.length > 0);
-['ficha/index.html', 'tienda/index.html'].forEach(rel => {
+/* 29-dic-2026: la ficha es la única que escribe al asistente (él la registra en Notion); el resto va al 4042. */
+const ficha = path.join(sitio, 'ficha/index.html');
+if (fs.existsSync(ficha)) {
+  comprobar('contacto · la ficha escribe al asistente, no al 4042',
+    /var BOT = '56965902238';/.test(fs.readFileSync(ficha, 'utf8')));
+}
+['tienda/index.html'].forEach(rel => {
   const p = path.join(sitio, rel);
   if (!fs.existsSync(p)) { aviso('no encuentro ' + rel + ': no comparo el número con esa página'); return; }
   const otra = fs.readFileSync(p, 'utf8');
